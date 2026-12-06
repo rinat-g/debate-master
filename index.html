@@ -70,6 +70,15 @@ h1{ margin-top:20px; }
 .stairs .n{ font-family:var(--en); font-size:14px; font-weight:600; }
 .stairs b{ font-size:clamp(26px,2.6vw,36px); font-weight:900; line-height:1.1; margin-top:6px; }
 .stairs span.d{ font-size:16px; line-height:1.5; margin-top:10px; }
+.lgrid{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:clamp(32px,6vw,96px); align-items:end; }
+.learnlist{ list-style:none; margin-top:clamp(28px,3vw,40px); display:grid; gap:14px; }
+.learnlist li{ font-size:clamp(19px,1.7vw,23px); font-weight:600; line-height:1.3; padding-right:22px; position:relative; }
+.learnlist li::before{ content:""; position:absolute; right:0; top:.5em; width:10px; height:10px; background:var(--orange); }
+.learn .stairs{ margin-top:0; }
+.learn .stairs b{ font-size:clamp(18px,1.9vw,28px); }
+.learn .stairs li:nth-child(1){ min-height:120px; } .learn .stairs li:nth-child(2){ min-height:170px; }
+.learn .stairs li:nth-child(3){ min-height:220px; } .learn .stairs li:nth-child(4){ min-height:270px; }
+.learn .stairs li{ justify-content:flex-end; padding:18px 18px 22px; }
 .learn .sub2{ margin-top:clamp(64px,8vw,104px); }
 .learn .sub2 h3{ font-size:clamp(26px,2.8vw,38px); font-weight:900; line-height:1.1; }
 .prin{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,4vw,56px); margin-top:clamp(32px,4vw,48px); }
@@ -142,11 +151,11 @@ h1{ margin-top:20px; }
   .js .vs > div:first-child{ transform:translateX(18vw); } .js .vs > .opp{ transform:translateX(-18vw); }
   .js .vs .x{ opacity:0; transition:opacity .5s .7s; }
   .js .vs.in > div{ opacity:1; transform:none; } .js .vs.in .x{ opacity:1; }
-  .js .moves li, .js .prin .col, .js .pains .row > div{ opacity:0; transform:translateY(20px); transition:opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .moves li, .js .learnlist li, .js .prin .col, .js .pains .row > div{ opacity:0; transform:translateY(20px); transition:opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
   .js .in li, .js .in .col, .js .pains .cols.in .row > div{ opacity:1; transform:none; }
   .js .in li:nth-child(2), .js .in .col:nth-child(2){ transition-delay:.12s; }
   .js .in li:nth-child(3), .js .in .col:nth-child(3){ transition-delay:.24s; }
-  .js .in li:nth-child(4){ transition-delay:.36s; }
+  .js .in li:nth-child(4){ transition-delay:.36s; } .js .in li:nth-child(5){ transition-delay:.48s; }
   .js .pains .cols.in .a{ transition-delay:.15s; }
 }
 @media (max-width:900px){
@@ -157,8 +166,8 @@ h1{ margin-top:20px; }
   .pains .lab{ display:none; }
   .pains .p{ padding-block:28px 0; } .pains .a{ padding-block:12px 4px; }
   .game .lead{ margin-top:20px; }
-  .stairs{ grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
-  .stairs li:nth-child(n){ min-height:0; }
+  .lgrid{ grid-template-columns:minmax(0,1fr); row-gap:40px; }
+  .stairs{ grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end; }
   .moves{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .prin{ grid-template-columns:minmax(0,1fr); }
   .facts{ margin-top:40px; }
@@ -168,7 +177,9 @@ h1{ margin-top:20px; }
 }
 @media (max-width:520px){
   .vs{ grid-template-columns:minmax(0,1fr); gap:12px; } .vs .opp{ text-align:right; }
-  .stairs, .moves{ grid-template-columns:minmax(0,1fr); }
+  .moves{ grid-template-columns:minmax(0,1fr); }
+  .learn .stairs b{ font-size:18px; } .learn .stairs li{ padding:12px 10px 14px; }
+  .learn .stairs li:nth-child(1){ min-height:80px; } .learn .stairs li:nth-child(2){ min-height:110px; } .learn .stairs li:nth-child(3){ min-height:140px; } .learn .stairs li:nth-child(4){ min-height:170px; }
   .bio{ grid-template-columns:72px minmax(0,1fr); gap:16px; } .bio img{ width:72px; height:72px; }
   .logos{ grid-template-columns:repeat(2,auto); justify-content:space-around; }
 }
@@ -213,27 +224,23 @@ h1{ margin-top:20px; }
 
 <section class="sec learn">
   <div class="wrap">
-    <h2 class="h2 rv"><span>כך בונים</span><b>טיעון בארבעה צעדים</b></h2>
-    <p class="lead rv">כל צעד נשען על הקודם. את המבנה הזה מתרגלים בסדנה שוב ושוב.</p>
-    <ol class="stairs io">
-      <li><span class="n ltr">1</span><b>נושא</b><span class="d">על מה מדברים, ומה ההצעה.</span></li>
-      <li><span class="n ltr">2</span><b>הסבר</b><span class="d">למה ההצעה נכונה.</span></li>
-      <li><span class="n ltr">3</span><b>חיזוק</b><span class="d">דוגמה, נתון או סיפור שמבססים את ההסבר.</span></li>
-      <li><span class="n ltr">4</span><b>מסקנה</b><span class="d">מה מבקשים מהחדר לעשות.</span></li>
-    </ol>
-    <div class="sub2">
-      <h3 class="rv">עקרונות השכנוע שמתרגלים</h3>
-      <div class="prin io">
-        <div class="col"><p class="q">מה אומרים</p>
-          <dl><div><dt>עקרון השלוש</dt><dd>שלוש נקודות חזקות, שהקהל זוכר.</dd></div>
-              <div><dt>הסבר מבוסס</dt><dd>כל טענה מקבלת דוגמה, נתון או סיפור.</dd></div></dl></div>
-        <div class="col"><p class="q">איך עונים</p>
-          <dl><div><dt>הקשבה</dt><dd>עונים למה שהצד השני אמר בפועל.</dd></div>
-              <div><dt>שאלות</dt><dd>שאלה טובה מגלה מה עומד מאחורי ההתנגדות.</dd></div></dl></div>
-        <div class="col"><p class="q">איך עומדים מול קהל</p>
-          <dl><div><dt>קול</dt><dd>קצב, עוצמה והפסקות במקום הנכון.</dd></div>
-              <div><dt>שפת גוף</dt><dd>עמידה, קשר עין ותנועה שמשדרים ביטחון.</dd></div></dl></div>
+    <div class="lgrid">
+      <div>
+        <h2 class="h2 rv"><span>מה</span><b>לומדים</b></h2>
+        <ul class="learnlist io">
+          <li>לבנות טיעון משכנע</li>
+          <li>לענות להתנגדות ולשאלה קשה</li>
+          <li>לאלתר ולחשוב מהר</li>
+          <li>לעמוד מול קהל בביטחון</li>
+          <li>להקשיב לצד השני ולשאול שאלות</li>
+        </ul>
       </div>
+      <ol class="stairs io" aria-label="ארבעת הצעדים של טיעון">
+        <li><span class="n ltr">1</span><b>נושא</b></li>
+        <li><span class="n ltr">2</span><b>הסבר</b></li>
+        <li><span class="n ltr">3</span><b>חיזוק</b></li>
+        <li><span class="n ltr">4</span><b>מסקנה</b></li>
+      </ol>
     </div>
   </div>
 </section>
