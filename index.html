@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debate Master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;800;900&family=Google+Sans+Flex:wght@400;600;800&display=swap">
+<style>
+/* Storyseller site 2026 language: dark hall, jasmine, ivory, text links instead of buttons.
+   Flow: hall (promise) -> hall (pains and what is practised) -> jasmine (the game: where the colour is) -> ivory (why for an organisation) -> hall (who + contact). One committed look. */
+:root{
+  --ivory:#FFFBEB; --jasmine:#FDE68A; --salvia:#97ACC8; --orange:#E8681A; --kon:#192236; --hall:#141C30;
+  --ivory-2:rgba(255,251,235,.86); --kon-2:#3a4459;
+  --he:"Noto Sans Hebrew","Segoe UI",Arial,sans-serif; --en:"Google Sans Flex","Noto Sans Hebrew",Arial,sans-serif;
+  --max:1232px; --side:48px; --B:clamp(6px,.8vw,13px); --side-r:var(--side);
+}
+@media (max-width:760px){ :root{ --side:20px; --B:5px; } }
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ color-scheme:dark; overflow-x:clip; }
+body{ font-family:var(--he); background:var(--hall); color:var(--ivory); font-size:17px; line-height:1.6; direction:rtl; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+::selection{ background:var(--jasmine); color:var(--hall); }
+img{ display:block; max-width:100%; }
+h1,h2,h3{ font-weight:300; text-wrap:balance; }
+p{ text-wrap:pretty; }
+.ltr{ direction:ltr; unicode-bidi:isolate; font-family:var(--en); }
+.wrap{ width:100%; max-width:var(--max); margin-inline:auto; padding-left:max(var(--side), env(safe-area-inset-left, 0px)); padding-right:max(var(--side-r), env(safe-area-inset-right, 0px)); }
+.sec{ padding-block:clamp(64px,8vw,112px); }
+.h2 span{ display:block; font-size:clamp(24px,2.6vw,34px); line-height:1.1; }
+.h2 b{ display:block; font-size:clamp(38px,4.6vw,60px); font-weight:900; line-height:1.05; margin-top:4px; }
+
+/* ---------- 1 hero ---------- */
+.hero{ position:relative; overflow:hidden; margin-top:calc(-1 * env(safe-area-inset-top, 0px)); padding-top:env(safe-area-inset-top, 0px); }
+.head{ height:88px; display:flex; align-items:center; position:relative; z-index:2; }
+.head img{ height:26px; width:auto; }
+.copy{ position:relative; z-index:2; padding-block:clamp(40px,6vw,80px) 0; }
+.scene{ position:relative; width:100%; max-width:1920px; margin:calc(-1 * clamp(40px,9vw,150px)) auto 0; aspect-ratio:16/9; z-index:1;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%); mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%); }
+.scene img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.scene::after{ content:""; position:absolute; inset:auto 0 0 0; height:22%; background:linear-gradient(to top,var(--hall),transparent); }
+@property --r{ syntax:'<percentage>'; inherits:false; initial-value:100%; }
+@property --w{ syntax:'<percentage>'; inherits:false; initial-value:100%; }
+.scene .paint{ --r:100%; -webkit-mask-image:linear-gradient(to left,#000 var(--r),transparent calc(var(--r) + 6%)); mask-image:linear-gradient(to left,#000 var(--r),transparent calc(var(--r) + 6%)); }
+.t-b .fill{ --w:100%; background:linear-gradient(to left,var(--jasmine) var(--w),var(--ivory) var(--w)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.kick{ font-size:15px; font-weight:500; color:var(--ivory-2); }
+.kick .ltr{ font-weight:600; color:var(--ivory); }
+h1{ margin-top:20px; }
+.t-a{ display:block; font-size:clamp(30px,3.5vw,52px); line-height:1; }
+.t-b{ display:block; font-size:clamp(40px,6.2vw,92px); line-height:1; font-weight:900; color:var(--jasmine); margin-top:6px; }
+.sub{ margin-top:28px; font-size:clamp(17px,1.4vw,20px); line-height:1.6; color:var(--ivory-2); max-width:36em; }
+
+
+/* ---------- 2 three moments ---------- */
+.pains .cols{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:clamp(32px,6vw,96px); margin-top:clamp(40px,5vw,64px); }
+.pains .lab{ font-size:14px; font-weight:600; color:var(--salvia); padding-bottom:20px; }
+.pains .row{ display:contents; }
+.pains .p, .pains .a{ padding-block:26px; }
+.pains .p h3{ font-size:clamp(24px,2.5vw,34px); font-weight:800; line-height:1.15; color:var(--jasmine); }
+.pains .p p{ margin-top:8px; color:var(--ivory-2); max-width:22em; }
+.pains .a p{ font-size:clamp(17px,1.4vw,19px); line-height:1.6; max-width:30em; }
+
+/* ---------- 3 what is learned: the argument stairs + persuasion principles ---------- */
+.learn{ background:var(--ivory); color:var(--kon); }
+.learn .lead{ margin-top:16px; font-size:clamp(17px,1.4vw,19px); max-width:32em; color:var(--kon-2); }
+.stairs{ list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(8px,1vw,14px); align-items:end; margin-top:clamp(40px,5vw,64px); }
+.stairs li{ background:var(--kon); color:var(--ivory); padding:24px 24px 28px; display:flex; flex-direction:column; }
+.stairs li:nth-child(1){ min-height:168px; } .stairs li:nth-child(2){ min-height:216px; }
+.stairs li:nth-child(3){ min-height:264px; } .stairs li:nth-child(4){ min-height:312px; background:var(--orange); color:var(--kon); }
+.stairs .n{ font-family:var(--en); font-size:14px; font-weight:600; }
+.stairs b{ font-size:clamp(26px,2.6vw,36px); font-weight:900; line-height:1.1; margin-top:6px; }
+.stairs span.d{ font-size:16px; line-height:1.5; margin-top:10px; }
+.learn .sub2{ margin-top:clamp(64px,8vw,104px); }
+.learn .sub2 h3{ font-size:clamp(26px,2.8vw,38px); font-weight:900; line-height:1.1; }
+.prin{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,4vw,56px); margin-top:clamp(32px,4vw,48px); }
+.prin .col{ border-top:3px solid var(--kon); padding-top:18px; }
+.prin .q{ font-size:15px; font-weight:600; color:var(--kon-2); }
+.prin dl{ margin-top:18px; display:grid; gap:22px; }
+.prin dt{ font-size:22px; font-weight:800; line-height:1.2; }
+.prin dd{ font-size:16.5px; line-height:1.5; margin-top:4px; color:var(--kon-2); }
+
+/* ---------- 4 the game ---------- */
+.game{ background:var(--jasmine); color:var(--kon); overflow-x:clip; }
+.game .top{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:clamp(32px,6vw,96px); align-items:end; }
+.game .lead{ font-size:clamp(17px,1.5vw,20px); line-height:1.55; font-weight:500; max-width:30em; }
+.vs{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:clamp(16px,3vw,48px); align-items:center; margin-top:clamp(48px,6vw,80px); }
+.vs h3{ font-size:clamp(44px,7vw,104px); font-weight:900; line-height:1; }
+.vs p{ font-size:16px; margin-top:8px; }
+.vs .x{ font-size:clamp(18px,1.8vw,24px); font-weight:500; }
+.vs .opp{ text-align:left; }
+.moves{ list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(20px,3vw,40px); margin-top:clamp(48px,6vw,80px); }
+.moves b{ display:block; font-size:21px; font-weight:800; line-height:1.25; }
+.moves span{ display:block; font-size:15.5px; line-height:1.5; margin-top:6px; color:var(--kon-2); }
+
+/* ---------- 5 take away + facts ---------- */
+.take{ background:var(--ivory); color:var(--kon); }
+.take .grid{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:clamp(32px,6vw,96px); align-items:end; }
+.take .items{ display:grid; gap:20px; margin-top:clamp(28px,3vw,40px); }
+.take .items b{ display:block; font-size:22px; font-weight:800; line-height:1.2; }
+.take .items span{ display:block; font-size:16.5px; margin-top:4px; color:var(--kon-2); }
+.facts{ display:grid; gap:14px; border-top:3px solid var(--kon); padding-top:22px; }
+.facts div{ display:grid; grid-template-columns:88px minmax(0,1fr); font-size:17px; }
+.facts dt{ font-weight:800; }
+
+/* ---------- 6 who + clients + contact ---------- */
+.who .grid{ display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); column-gap:clamp(32px,6vw,96px); align-items:end; }
+.bio{ display:grid; grid-template-columns:96px minmax(0,1fr); gap:24px; align-items:start; }
+.bio img{ width:96px; height:96px; border-radius:50%; object-fit:cover; }
+.bio h3{ font-size:26px; font-weight:800; line-height:1.2; }
+.bio p{ margin-top:8px; font-size:16.5px; color:var(--ivory-2); max-width:30em; }
+.bio p b{ color:var(--jasmine); font-weight:600; }
+.call h2 span{ display:block; font-size:clamp(24px,2.6vw,34px); line-height:1.1; }
+.call h2 b{ display:block; font-size:clamp(44px,5.4vw,72px); font-weight:900; line-height:1; color:var(--jasmine); margin-top:4px; }
+.call .c{ margin-top:24px; font-family:var(--en); font-size:18px; font-weight:600; line-height:1.7; direction:ltr; text-align:right; user-select:all; }
+.clients{ margin-top:clamp(56px,7vw,88px); display:grid; grid-template-columns:auto minmax(0,1fr); gap:32px; align-items:center; }
+.clients .k{ font-size:15px; font-weight:600; color:var(--ivory-2); white-space:nowrap; }
+.logos{ display:flex; align-items:center; justify-content:space-between; gap:24px 32px; }
+.logos img{ flex:none; width:auto; opacity:.72; }
+
+
+/* ---------- motion: colour returns on load, sections answer the scroll ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .scene{ animation:light 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes light{ from{ opacity:0; filter:brightness(.4); } to{ opacity:1; filter:none; } }
+  .scene .paint{ animation:paint 2s 1.2s cubic-bezier(.45,0,.55,1) both; }
+  @keyframes paint{ from{ --r:-6%; } to{ --r:100%; } }
+  .t-b .fill{ animation:word .9s 3.2s cubic-bezier(.45,0,.55,1) both; }
+  @keyframes word{ from{ --w:0%; } to{ --w:100%; } }
+  .js .rv{ opacity:0; transform:translateY(24px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .rv.in{ opacity:1; transform:none; }
+  .js .stairs li{ transform:scaleY(.0001); transform-origin:bottom; transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .stairs li > *{ opacity:0; transition:opacity .4s; }
+  .js .stairs.in li{ transform:none; }
+  .js .stairs.in li > *{ opacity:1; }
+  .js .stairs li:nth-child(1), .js .stairs li:nth-child(1) > *{ transition-delay:0s,.35s; }
+  .js .stairs.in li:nth-child(2){ transition-delay:.3s; } .js .stairs.in li:nth-child(2) > *{ transition-delay:.65s; }
+  .js .stairs.in li:nth-child(3){ transition-delay:.6s; } .js .stairs.in li:nth-child(3) > *{ transition-delay:.95s; }
+  .js .stairs.in li:nth-child(4){ transition-delay:.9s; } .js .stairs.in li:nth-child(4) > *{ transition-delay:1.25s; }
+  .js .stairs li:nth-child(4){ background:var(--kon); color:var(--ivory); transition:transform .7s cubic-bezier(.2,.7,.2,1), background-color .5s, color .5s; }
+  .js .stairs.in li:nth-child(4){ background:var(--orange); color:var(--kon); transition-delay:.9s,1.7s,1.7s; }
+  .js .vs > div{ opacity:0; transition:opacity .7s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .js .vs > div:first-child{ transform:translateX(18vw); } .js .vs > .opp{ transform:translateX(-18vw); }
+  .js .vs .x{ opacity:0; transition:opacity .5s .7s; }
+  .js .vs.in > div{ opacity:1; transform:none; } .js .vs.in .x{ opacity:1; }
+  .js .moves li, .js .prin .col, .js .pains .row > div{ opacity:0; transform:translateY(20px); transition:opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .in li, .js .in .col, .js .pains .cols.in .row > div{ opacity:1; transform:none; }
+  .js .in li:nth-child(2), .js .in .col:nth-child(2){ transition-delay:.12s; }
+  .js .in li:nth-child(3), .js .in .col:nth-child(3){ transition-delay:.24s; }
+  .js .in li:nth-child(4){ transition-delay:.36s; }
+  .js .pains .cols.in .a{ transition-delay:.15s; }
+}
+@media (max-width:900px){
+  .head{ height:72px; }
+  .scene{ margin-top:-8px; aspect-ratio:4/3; -webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%); mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%); }
+  .scene img{ object-position:50% 70%; }
+  .pains .cols, .game .top, .who .grid, .take .grid{ grid-template-columns:minmax(0,1fr); }
+  .pains .lab{ display:none; }
+  .pains .p{ padding-block:28px 0; } .pains .a{ padding-block:12px 4px; }
+  .game .lead{ margin-top:20px; }
+  .stairs{ grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+  .stairs li:nth-child(n){ min-height:0; }
+  .moves{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .prin{ grid-template-columns:minmax(0,1fr); }
+  .facts{ margin-top:40px; }
+  .call{ margin-top:56px; }
+  .clients{ grid-template-columns:minmax(0,1fr); gap:20px; }
+  .logos{ display:grid; grid-template-columns:repeat(4,auto); justify-items:center; }
+}
+@media (max-width:520px){
+  .vs{ grid-template-columns:minmax(0,1fr); gap:12px; } .vs .opp{ text-align:right; }
+  .stairs, .moves{ grid-template-columns:minmax(0,1fr); }
+  .bio{ grid-template-columns:72px minmax(0,1fr); gap:16px; } .bio img{ width:72px; height:72px; }
+  .logos{ grid-template-columns:repeat(2,auto); justify-content:space-around; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="head"><div class="wrap"><img src="img/logo-2026-ivory.svg" alt="storyseller"></div></div>
+  <div class="wrap">
+    <div class="copy">
+      <p class="kick">סדנת שכנוע לצוותים ולמנהלים · <span class="ltr">Debate Master</span></p>
+      <h1><span class="t-a">צוות שיודע לשכנע,</span><span class="t-b"><span class="fill">גם כשמקשים עליו</span></span></h1>
+      <p class="sub">סדנה מעשית ומלאת אנרגיה, שמעבירה את הצוות שלכם מרעיון טוב לרעיון שאנשים עומדים מאחוריו. שכנוע היא מיומנות, ומאמנים אותה כמו כל מיומנות: תרגול חי, משוב מעשי ויישום מיד. לומדים דרך משחק, נהנים ולומדים.</p>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <img src="img/debate-marble.jpg" alt="">
+    <img class="paint" src="img/debate-color.jpg" alt="">
+  </div>
+</header>
+
+<section class="sec pains">
+  <div class="wrap">
+    <h2 class="h2 rv"><span>שלושה רגעים</span><b>שכל צוות מכיר</b></h2>
+    <div class="cols io">
+      <div class="lab">מה קורה היום</div><div class="lab">מה קורה בסדנה</div>
+      <div class="row">
+        <div class="p"><h3>רעיון טוב שלא עבר בישיבה</h3><p>ההצגה הייתה ארוכה, ובסוף לא היה ברור מה ההצעה.</p></div>
+        <div class="a"><p>בונים טיעון מסודר: נושא, הסבר, חיזוק ומסקנה. כבר במשפט הראשון ברור מה מבקשים.</p></div>
+      </div>
+      <div class="row">
+        <div class="p"><h3>שאלה קשה מול כולם</h3><p>לקוח או מנהל מקשה, והתשובה הכי טובה מגיעה רק בדרך הביתה.</p></div>
+        <div class="a"><p>מתרגלים לחשוב בבהירות גם כשהשאלות קשות, ולענות להתנגדות בלי לאבד את החוט. התשובה הכי טובה מגיעה בחדר.</p></div>
+      </div>
+      <div class="row">
+        <div class="p"><h3>מדברים תמיד אותם אנשים</h3><p>לשאר יש רעיונות טובים, והם לא נשמעים.</p></div>
+        <div class="a"><p>כולם מדברים. לומדים עקרונות של פרזנטציה ועמידה מול קהל, וכל משתתף ומשתתפת עומדים מול הקבוצה ומקבלים משוב אישי. כך לכל אחד בצוות יש הבהירות והביטחון להישמע.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec learn">
+  <div class="wrap">
+    <h2 class="h2 rv"><span>כך בונים</span><b>טיעון בארבעה צעדים</b></h2>
+    <p class="lead rv">כל צעד נשען על הקודם. את המבנה הזה מתרגלים בסדנה שוב ושוב.</p>
+    <ol class="stairs io">
+      <li><span class="n ltr">1</span><b>נושא</b><span class="d">על מה מדברים, ומה ההצעה.</span></li>
+      <li><span class="n ltr">2</span><b>הסבר</b><span class="d">למה ההצעה נכונה.</span></li>
+      <li><span class="n ltr">3</span><b>חיזוק</b><span class="d">דוגמה, נתון או סיפור שמבססים את ההסבר.</span></li>
+      <li><span class="n ltr">4</span><b>מסקנה</b><span class="d">מה מבקשים מהחדר לעשות.</span></li>
+    </ol>
+    <div class="sub2">
+      <h3 class="rv">עקרונות השכנוע שמתרגלים</h3>
+      <div class="prin io">
+        <div class="col"><p class="q">מה אומרים</p>
+          <dl><div><dt>עקרון השלוש</dt><dd>שלוש נקודות חזקות, שהקהל זוכר.</dd></div>
+              <div><dt>הסבר מבוסס</dt><dd>כל טענה מקבלת דוגמה, נתון או סיפור.</dd></div></dl></div>
+        <div class="col"><p class="q">איך עונים</p>
+          <dl><div><dt>הקשבה</dt><dd>עונים למה שהצד השני אמר בפועל.</dd></div>
+              <div><dt>שאלות</dt><dd>שאלה טובה מגלה מה עומד מאחורי ההתנגדות.</dd></div></dl></div>
+        <div class="col"><p class="q">איך עומדים מול קהל</p>
+          <dl><div><dt>קול</dt><dd>קצב, עוצמה והפסקות במקום הנכון.</dd></div>
+              <div><dt>שפת גוף</dt><dd>עמידה, קשר עין ותנועה שמשדרים ביטחון.</dd></div></dl></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec game">
+  <div class="wrap">
+    <div class="top">
+      <h2 class="h2 rv"><span>לומדים</span><b>דרך משחק</b></h2>
+      <p class="lead rv">בדיבייט יש הצעה אחת ושתי קבוצות: אחת בעד ואחת נגד. כל קבוצה מקבלת את הצד שלה, ולכן הדיון נשאר ענייני ואף אחד לא מתווכח על הדעה האישית שלו.</p>
+    </div>
+    <div class="vs io">
+      <div><h3>בעד</h3><p>קבוצה אחת מביאה נימוקים בעד ההצעה</p></div>
+      <span class="x" aria-hidden="true">מול</span>
+      <div class="opp"><h3>נגד</h3><p>קבוצה שנייה מביאה נימוקים נגדה</p></div>
+    </div>
+    <ul class="moves io">
+      <li><b>משימות משעשעות</b><span>הקבוצות מתחרות זו בזו, עם הרבה אלתור ושעון שרץ.</span></li>
+      <li><b>כולם משתתפים</b><span>כולם מתחרים, והאנרגיה בחדר עולה מתרגיל לתרגיל.</span></li>
+      <li><b>משוב מעשי</b><span>אחרי כל תרגיל מועבר משוב מעשי, והמשתתפים מיישמים אותו מיד בתרגיל הבא.</span></li>
+      <li><b>חדר בטוח</b><span>מתרגלים לחץ של זמן וקהל, לפני הישיבה שבה זה קובע.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec take">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2 class="h2 rv"><span>מה לוקחים</span><b>מהסדנה</b></h2>
+        <div class="items rv">
+          <div><b>דף כלים לישיבה הבאה</b><span>איך בונים טיעון ואיך עונים להתנגדות.</span></div>
+          <div><b>חוברת תרגול וחוברת סיכום</b><span>לכל משתתף ומשתתפת.</span></div>
+        </div>
+      </div>
+      <dl class="facts rv">
+        <div><dt>למי</dt><dd>צוותים, עובדים ומנהלים בחברות ובארגונים</dd></div>
+        <div><dt>משך</dt><dd>שעתיים או חצי יום</dd></div>
+        <div><dt>קבוצה</dt><dd>עד 12 משתתפים</dd></div>
+        <div><dt>איפה</dt><dd>פרונטלי או בזום, בעברית או באנגלית</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec who">
+  <div class="wrap">
+    <div class="grid">
+      <div class="bio rv">
+        <img src="img/rinat.jpg" alt="רינת גרשפלד">
+        <div>
+          <h3>רינת גרשפלד</h3>
+          <p><b>אלופת ישראל בדיבייט</b>, לשעבר יו"ר ליגת הדיבייט הישראלית, שופטת בינלאומית ומרצה לדיבייט באקדמיה. יותר מ-20 שנות ניסיון ויותר מ-500 הרצאות והדרכות בסטוריטלינג, בפרזנטציה ובשכנוע.</p>
+        </div>
+      </div>
+      <div class="call rv">
+        <h2><span>בואו ניתן להם</span><b>להשפיע.</b></h2>
+        <div class="c">+972 52 5512520<br>rinat@storyseller.pro</div>
+      </div>
+    </div>
+    <div class="clients rv">
+      <span class="k">עבדנו עם</span>
+      <div class="logos">
+        <img src="img/logos/sodastream-ivory.png" alt="SodaStream" style="height:15.5px">
+        <img src="img/logos/icl-ivory.png" alt="ICL" style="height:25px">
+        <img src="img/logos/mastercard-ivory.png" alt="Mastercard" style="height:36px">
+        <img src="img/logos/schroders-ivory.png" alt="Schroders" style="height:17.7px">
+        <img src="img/logos/sapiens-ivory.png" alt="Sapiens" style="height:15.8px">
+        <img src="img/logos/poalim-ivory.png" alt="בנק הפועלים" style="height:18px">
+        <img src="img/logos/mizrahi-ivory.png" alt="מזרחי טפחות" style="height:32px">
+        <img src="img/logos/discount-ivory.png" alt="בנק דיסקונט" style="height:26.4px">
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{ rootMargin:'0px 0px -8% 0px' });
+  document.querySelectorAll('.rv,.io').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
